@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mica V5.0 · 雷达：聚类信号与信源信噪比体检（高保真效果图）</title>
+  <link rel="stylesheet" href="mica-v5.css" />
+</head>
+<body>
+  <aside class="v5-rail">
+    <a href="01-today-briefing.html" class="v5-mark">m.</a>
+    <a href="01-today-briefing.html" class="v5-rail-item" title="今日简报">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    </a>
+    <a href="03-radar-clusters.html" class="v5-rail-item active" title="雷达">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    </a>
+    <a href="04-vault-qa.html" class="v5-rail-item" title="智库">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 4.5-9 4.5-9-4.5L12 2Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 17.5 9 4.5 9-4.5"/></svg>
+    </a>
+    <a href="05-studio-workbench.html" class="v5-rail-item" title="工坊">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </a>
+    <div class="v5-rail-spacer"></div>
+    <a href="#inbox" class="v5-rail-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="v5-rail-badge">2</span></a>
+  </aside>
+
+  <header class="v5-top">
+    <div class="v5-brand">
+      <span class="v5-brand-word">mica</span>
+      <span class="v5-brand-tag">Your Personal AI Think Tank · Make Knowledge Matter.</span>
+    </div>
+    <nav class="v5-nav">
+      <a href="01-today-briefing.html">今日简报</a>
+      <a href="03-radar-clusters.html" class="active">雷达</a>
+      <a href="04-vault-qa.html">智库</a>
+      <a href="05-studio-workbench.html">工坊</a>
+    </nav>
+    <div class="v5-top-tools">
+      <div class="v5-search-pill"><span>搜索聚类、信源或过滤原因</span><kbd>⌘K</kbd></div>
+      <a href="02-taste-model-drawer.html" class="v5-taste-pill">✦ AI 认知画像 v14</a>
+    </div>
+  </header>
+
+  <main class="v5-main">
+    <div class="v5-page-header">
+      <div>
+        <div class="v5-eyebrow">INTELLIGENCE RADAR · 跨源聚合与信源治理</div>
+        <h1>雷达：T2 候补信号簇 &amp; 信源信噪比体检</h1>
+        <p>已隐藏底层爬虫队列（待预处理 4 · 待补摘 2 · 静默归档 136），主屏仅保留经过跨源去重后的高可读线索与信源健康评估。</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="v5-tabs-seg">
+          <button type="button" class="active">聚类视图 &amp; SNR 体检</button>
+          <button type="button">按领域分组</button>
+          <button type="button">探索槽 (10%)</button>
+        </div>
+        <button type="button" class="v5-btn">⚙ 管线队列日志 (142)</button>
+        <button type="button" class="v5-btn primary">＋ 新增知识源</button>
+      </div>
+    </div>
+
+    <div class="v5-grid-briefing" style="grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.15fr);">
+      <!-- 左栏：T2 聚类信号簇 -->
+      <section class="v5-stack">
+        <div class="v5-card-head" style="margin-bottom:0">
+          <h2 class="v5-card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            T2 候补信号簇（已跨源去重 · 按价值分排序）
+          </h2>
+          <span class="v5-badge neutral tabular">今日 7 簇（已过滤 136 条噪音）</span>
+        </div>
+
+        <article class="v5-signal">
+          <div class="v5-signal-top">
+            <div class="v5-signal-reasons">
+              <span class="v5-badge info">🔗 2 个源聚合 · T2 雷达备查</span>
+              <span class="v5-badge neutral">AI 推理与系统</span>
+            </div>
+            <span class="v5-score-pill tabular">价值分 7.9</span>
+          </div>
+          <h2 style="font-size:15.5px">SGLang v0.4.5 引入 RadixAttention 跨节点前缀缓存共享，吞吐提升 24%</h2>
+          <p class="v5-signal-body">
+            通过 RDMA 零拷贝同步多机 KV 前缀索引表，适合多轮 Tool-use 共享系统提示词的场景；但需要 InfiniBand/RoCEv2 网络支持。
+          </p>
+          <div class="v5-sources-line">
+            <span class="v5-src-tag">SGLang Releases</span>
+            <span class="v5-src-tag">LMSYS Blog</span>
+            <span>· 关联原因：与课题《推理网关选型》次级相关</span>
+          </div>
+          <div class="v5-signal-foot">
+            <div class="v5-actions-left">
+              <button type="button" class="v5-btn soft">＋ 收入智库</button>
+              <button type="button" class="v5-btn">展开来源</button>
+            </div>
+            <div class="v5-feedback-right">
+              <button type="button" class="v5-fb-btn">👍 有启发</button>
+              <button type="button" class="v5-fb-btn">✓ 已知</button>
+              <button type="button" class="v5-fb-btn">↓ 太浅</button>
+              <button type="button" class="v5-fb-btn">✕ 不相关</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="v5-signal">
+          <div class="v5-signal-top">
+            <div class="v5-signal-reasons">
+              <span class="v5-badge mica">🌱 探索槽推荐（突破信息茧房）</span>
+              <span class="v5-badge neutral">分布式存储</span>
+            </div>
+            <span class="v5-score-pill tabular">价值分 7.5</span>
+          </div>
+          <h2 style="font-size:15.5px">3FS 开源架构拆解：如何用 NVMe-oF + CRAQ 为大规模 Checkpoint 写提供 6.6 TB/s 聚合带宽</h2>
+          <p class="v5-signal-body">
+            深度剖析无中心元数据设计与客户端零缓冲直写路径，对大参数模型推理权重冷启动加载具备直接参考价值。
+          </p>
+          <div class="v5-signal-foot">
+            <div class="v5-actions-left">
+              <button type="button" class="v5-btn soft">＋ 收入智库</button>
+              <button type="button" class="v5-btn">展开来源</button>
+            </div>
+            <div class="v5-feedback-right">
+              <button type="button" class="v5-fb-btn">👍 有启发</button>
+              <button type="button" class="v5-fb-btn">✓ 已知</button>
+              <button type="button" class="v5-fb-btn">↓ 太浅</button>
+              <button type="button" class="v5-fb-btn">✕ 不相关</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="v5-signal">
+          <div class="v5-signal-top">
+            <div class="v5-signal-reasons">
+              <span class="v5-badge neutral">Linux Kernel net/*</span>
+              <span class="v5-badge neutral">交换芯片架构</span>
+            </div>
+            <span class="v5-score-pill tabular">价值分 7.2</span>
+          </div>
+          <h2 style="font-size:15.5px">Linux 6.13 netdev 提交：新增 RoCEv2 ECN 标记直通硬件队列计数器接口</h2>
+          <p class="v5-signal-body">允许用户态监控 Agent 直接读取 NIC 队列 ECN 标记密度，缩短拥塞诊断闭环。</p>
+          <div class="v5-signal-foot">
+            <div class="v5-actions-left">
+              <button type="button" class="v5-btn soft">＋ 收入智库</button>
+              <button type="button" class="v5-btn">展开来源</button>
+            </div>
+            <div class="v5-feedback-right">
+              <button type="button" class="v5-fb-btn">👍 有启发</button>
+              <button type="button" class="v5-fb-btn">✓ 已知</button>
+              <button type="button" class="v5-fb-btn">↓ 太浅</button>
+              <button type="button" class="v5-fb-btn">✕ 不相关</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 右栏：信源健康度与信噪比体检 -->
+      <section class="v5-stack">
+        <div class="v5-card">
+          <div class="v5-card-head">
+            <h2 class="v5-card-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              知识源信噪比（SNR）30 日体检
+            </h2>
+            <span class="v5-link">推荐新来源 (2) →</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">
+            依据「有效信号产出 + 你在首页/智库/工坊的实际采纳权重」评估信源贡献；锁定权威源与 8 周低频源（&lt;3 条）受保护不被淘汰。
+          </p>
+
+          <table class="v5-table">
+            <thead>
+              <tr>
+                <th>知识源</th>
+                <th>30日捕获 / 精选</th>
+                <th>个人采纳</th>
+                <th>信噪比 SNR</th>
+                <th>状态与 AI 建议</th>
+              </tr>
+            </thead>
+            <tbody class="tabular">
+              <tr>
+                <td>
+                  <strong>vLLM GitHub Releases</strong>
+                  <div style="font-size:11.5px;color:var(--muted)">git_releases · AI 推理</div>
+                </td>
+                <td>18 / 9</td>
+                <td>6 次</td>
+                <td>
+                  <div style="font-weight:700;color:var(--mica-strong)">89%</div>
+                  <div class="v5-progress-track" style="width:68px;height:5px;margin-top:3px"><div class="v5-progress-fill" style="width:89%"></div></div>
+                </td>
+                <td><span class="v5-badge mica">核心高价值源</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>arXiv cs.NI / cs.DC</strong>
+                  <div style="font-size:11.5px;color:var(--muted)">academic_arxiv · 架构</div>
+                </td>
+                <td>52 / 14</td>
+                <td>5 次</td>
+                <td>
+                  <div style="font-weight:700;color:var(--mica-strong)">76%</div>
+                  <div class="v5-progress-track" style="width:68px;height:5px;margin-top:3px"><div class="v5-progress-fill" style="width:76%"></div></div>
+                </td>
+                <td><span class="v5-badge mica">健康运行</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Anthropic Engineering</strong>
+                  <div style="font-size:11.5px;color:var(--muted)">rss · AI 工程学</div>
+                </td>
+                <td>4 / 4</td>
+                <td>3 次</td>
+                <td>
+                  <div style="font-weight:700;color:var(--mica-strong)">95%</div>
+                  <div class="v5-progress-track" style="width:68px;height:5px;margin-top:3px"><div class="v5-progress-fill" style="width:95%"></div></div>
+                </td>
+                <td><span class="v5-badge info">低频高优保护</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>IEEE ToN (Transactions)</strong>
+                  <div style="font-size:11.5px;color:var(--muted)">rss · 8周仅 2 条</div>
+                </td>
+                <td>2 / 2</td>
+                <td>1 次</td>
+                <td><span style="color:var(--muted)">锁定保护</span></td>
+                <td><span class="v5-badge warn">🔒 锁定 · 超时异常</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>TechNews 泛聚合 Feed</strong>
+                  <div style="font-size:11.5px;color:var(--muted)">rss · 点“太浅” 11 次</div>
+                </td>
+                <td>94 / 3</td>
+                <td>0 次</td>
+                <td>
+                  <div style="font-weight:700;color:var(--danger)">9%</div>
+                  <div class="v5-progress-track" style="width:68px;height:5px;margin-top:3px"><div class="v5-progress-fill" style="width:9%;background:var(--danger)"></div></div>
+                </td>
+                <td>
+                  <button type="button" class="v5-btn" style="padding:3px 8px;font-size:11.5px;color:var(--danger);border-color:var(--danger-border)">建议降频 / 暂停</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="v5-card" style="background:var(--subtle)">
+          <div class="v5-card-head" style="margin-bottom:6px">
+            <h3 class="v5-card-title" style="font-size:14px">✦ AI 自动发现候选源（待你授权试采）</h3>
+          </div>
+          <div class="v5-list-row">
+            <div>
+              <b>ByteDance / Bytedance-Seed SysML Blog</b>
+              <small>因你近期在《KV Cache 量化》和《多机通信》连续收入 4 条，匹配度 92%</small>
+            </div>
+            <button type="button" class="v5-btn primary" style="padding:4px 10px;font-size:11.5px">试采并加入</button>
+          </div>
+          <div class="v5-list-row">
+            <div>
+              <b>Ultra Ethernet Consortium (UEC) Spec Tracker</b>
+              <small>针对你挂起的问题探针《800G 丢包恢复对比》推荐的官方标准源</small>
+            </div>
+            <button type="button" class="v5-btn soft" style="padding:4px 10px;font-size:11.5px">试采并加入</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

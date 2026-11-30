@@ -1,0 +1,14 @@
+{
+  "status": "template_not_executed",
+  "commit": null,
+  "tests": [
+    {
+      "id": null,
+      "fixture": null,
+      "command": null,
+      "expected": null,
+      "actual": null,
+      "status": "not_run"
+    }
+  ]
+}
