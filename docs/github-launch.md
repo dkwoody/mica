@@ -2,6 +2,14 @@
 
 [GitHub 横版封面](launch-assets/github-cover.jpg)用于仓库链接分享。封面规格为 1280×640，可在仓库 Settings 的 Social preview 中上传。
 
+## 可分享的公开源码样张
+
+三张图围绕 mica 自身 [b3fab36 提交](https://github.com/SourceAstra/mica/commit/b3fab3662a2658098ccb6a889e2db224d93e9a4f)中筛选时机的变化编制。适合按顺序发布，或分享其中一张并附上源码链接。
+
+- [发现卡](product-samples/discover.png)说明哪些行为变了。
+- [精读卡](product-samples/reading.png)给出原文检查及结论。
+- [工坊备忘录](product-samples/studio.png)列出已知事实、操作建议和升级后要观察的数据。
+
 ## 重点功能宣传图
 
 | 海报 | 配文 |
