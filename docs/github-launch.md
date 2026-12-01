@@ -1,69 +1,70 @@
-# Mica GitHub 发布素材
+# mica 开源传播素材
 
-这份素材用于介绍当前 v0.1 项目；对外发布前应再次核对仓库页面、可用功能和素材授权。文中的帖子是草稿，不表示已经向任何社区发送。
+[GitHub 横版封面](launch-assets/github-cover.jpg)用于仓库分享和 README。封面规格为 1280×640，可在仓库 Settings 的 Social preview 中上传。
 
-## GitHub 仓库简介
+## 重点功能宣传图
 
-> A self-hosted personal AI think tank for knowledge discovery, technical reading, research chat, and creative work.
+| 海报 | 配文 |
+|---|---|
+| [认知画像与睡梦](launch-assets/taste-sleep.jpg) | 读完给个反馈。认知画像据此调整发现偏好，睡梦复盘可以根据公开资料的反馈安排补搜。 |
+| [AI 伴读](launch-assets/ai-reading.jpg) | 先看懂核心论点、实验条件和局限，再决定要不要收藏。符合版本条件的伴读报告可以在智库里接着用。 |
+| [创作工坊](launch-assets/studio.jpg) | 把公开资料、原文摘录和自己的测试记录放进一份升级备忘录，留下下次还能查到的判断依据。 |
+| [主动发现](launch-assets/discovery.jpg) | 从一个正在跟踪的技术方向开始，让配置好的论文、订阅与版本更新集中出现在发现页。 |
+
+[中文品牌海报](launch-assets/community-zh.jpg)适合社区首发。[英文方图](launch-assets/campaign-en.jpg)从重复研究的问题切入。图中纸张和矿物为原创宣传插画。实际界面布局见[设计样板](assets/03-today.png)，生成规格见[图像提示词](launch-assets/prompts.md)。
+
+## GitHub About
+
+> Your Personal AI Think Tank. Discover what matters, understand what changed, and turn evidence into better decisions and lasting work. Open source and self-hosted.
 
 ## GitHub Topics
 
-`self-hosted` · `knowledge-management` · `personal-knowledge-base` · `personal-knowledge-management` · `ai-research-assistant` · `research-assistant` · `technical-reading` · `rss-reader` · `arxiv` · `llm` · `mcp` · `model-context-protocol` · `python` · `react` · `sqlite`
+`personal-knowledge-management` · `personal-knowledge-base` · `knowledge-management` · `ai-research-assistant` · `research-assistant` · `technical-reading` · `self-hosted` · `arxiv` · `rss-reader` · `llm` · `mcp` · `model-context-protocol` · `python` · `react` · `sqlite`
 
-关键词优先描述用户要完成的事，其次描述部署方式与技术栈。GitHub Topics 最多 20 个，只能使用小写字母、数字和连字符；不要为了覆盖热门搜索而使用与项目不符的标签。参见 [GitHub Topics 文档](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics)。
+## 中文发布稿
 
-## 中文介绍
+### 开源 mica，让知识主动到来，让知识创造价值
 
-### 一句话
+做技术选型时，你往往要先翻上游版本、找论文，再把实验条件和自己的环境一条条对齐。过一个月，同样的问题来了，上次看过的资料、排除的方案、和团队讨论过的判断，还找得回来吗？
 
-Mica 是可自托管的个人 AI 智库，帮助你持续发现专业资料、收藏前深入阅读，并把知识转化为研究和作品。
+mica 是你的个人智库。它让你持续跟踪关注的领域，有变化时能回到原文，弄清改了什么、证据是什么，再决定要不要留进自己的智库。下次做研究，可以把这些积累与本地材料放在一起，形成一份有出处的调研备忘录、方案对比或专业作品。
 
-### 社区发布草稿
+如果你也在持续跟踪一个技术方向，欢迎用一个正在研究的问题试试 mica。在项目里告诉我们，哪部分资料能省下你下次重查的功夫，哪部分证据还不够用。
 
-我正在开源 **Mica**：一个面向专业研究与技术学习的个人 AI 智库。
+[查看项目和快速开始](https://github.com/SourceAstra/mica)
 
-它把知识发现、原文对照伴读、个人资料库、研究对话和创作工坊放在一起。你可以关注 RSS、arXiv 等来源，先阅读再收藏，将本地文档和笔记纳入自己的智库，再围绕这些资料形成调研备忘、方案对比或文章草稿。
+## English launch copy
 
-Mica 仍处于 v0.1 阶段。它支持自托管和配置不同模型；AI 结果、引用与来源权限仍需要人工核对。欢迎体验并反馈你最希望改进的发现、阅读或研究工作流。
+### Meet mica, your personal AI think tank
 
-项目地址：<https://github.com/SourceAstra/mica>
+A new release drops. A paper reports a speedup. When it’s time to make a decision, you need to know what changed, whether the evidence applies to your setup, and where you left off last time.
 
-## English introduction
+mica helps you follow a field over time. Open the updates that matter, read with the source in view, and keep the useful findings alongside your own material. When the next decision comes up, return to the reading you saved and turn what you know into a comparison, a decision memo, or a draft.
 
-### One sentence
+**Make Knowledge Matter.** mica is open source under Apache-2.0 and runs on your own machine. Try it on a technical question you’re already working on, and tell us which part of the workflow you would use again.
 
-Mica is a self-hosted personal AI think tank for discovering technical knowledge, reading with source context, and turning research into useful work.
+[Explore mica and get started](https://github.com/SourceAstra/mica)
 
-### Community announcement draft
+## Show HN 草稿
 
-I'm open-sourcing **Mica**, an early-stage personal AI think tank for people who follow a technical field.
+**Show HN: mica – a self-hosted personal AI think tank for ongoing research**
 
-Mica brings discovery, source-aware reading, a personal library, research chat, and a writing studio into one workspace. You can follow sources such as RSS feeds and arXiv, read an item before saving it, add your own documents, and use that library while developing research notes or drafts.
+I wanted a way to keep track of what changed in a field and carry the reading forward to the next decision. With mica, I can follow releases and papers, read an update with the source alongside it, and use my saved readings and local notes in a decision memo.
 
-The project is at v0.1. It is self-hosted and supports configurable models; generated answers and citations still need to be checked against their sources. I'd especially appreciate feedback on the discovery-to-reading workflow and first-run experience.
+If you try it, I’d like to hear what you track and whether the reading you saved is useful a week later. [Repository and setup](https://github.com/SourceAstra/mica).
 
-Repository: <https://github.com/SourceAstra/mica>
+发布前验证全新环境安装，并确认访客能按说明完成一次发现、精读和收藏。[Show HN 发帖规则](https://news.ycombinator.com/showhn.html)
 
-### Show HN draft
+## 45 秒演示脚本
 
-**Title:** Show HN: Mica – a self-hosted AI workspace for ongoing research
+选一个公开项目的新版本，用同一份资料贯穿演示。成片以实际录到的界面和结果为准。
 
-**Text:**
+| 时间 | 画面 | 观众应该看明白什么 |
+|---|---|---|
+| 0–6 秒 | 今天出现一条上游更新 | 它和我正在做的升级决定有什么关系？ |
+| 6–19 秒 | 打开原文和技术精读，定位一处实验条件 | 哪个数字能用，在哪些条件下才成立？ |
+| 19–28 秒 | 收藏，再从智库打开此前的报告 | 这次读过的内容下次还能用。 |
+| 28–40 秒 | 将原文依据与公开示例测试记录写进升级备忘录 | 哪些结论已有依据，哪些要补测？ |
+| 40–45 秒 | 展示仓库首页、快速开始和设计样板入口 | 我可以用自己的研究场景试试。 |
 
-I built Mica to keep discovery, reading, and research notes in one place. It collects from configured sources, provides an AI-assisted reading workspace, lets you save material to a personal library, and offers research chat and a writing studio.
-
-It runs as a local workspace and can use models and search providers you configure. The current release is early-stage; sources and model output still need human review. I'm interested in feedback on whether the workflow helps with real technical research, and where first-time setup is confusing.
-
-<https://github.com/SourceAstra/mica>
-
-Check the current [Show HN guidelines](https://news.ycombinator.com/showhn.html) before posting. The project should be ready for others to try; a clean installation has not yet been verified. Do not post the draft automatically.
-
-## 发布前检查
-
-- 确认仓库首页、许可证与安装说明已经实际更新；不要把本地未提交功能写成公开版本已具备。
-- 在独立的全新环境中人工验证安装、启动和首条资料处理后，再向需要读者实际体验产品的社区发布。
-- 使用可以公开的演示资料；截图中不得包含私有来源、密钥、个人笔记或敏感主题。
-- 当前仓库已有图片素材的来源及再分发授权尚待逐项确认；项目代码许可证不自动解决第三方素材授权。
-- 避免“零幻觉”“绝不外发”“所有内容自动核验”“任意论文都能全文精读”等未经证明的表述。
-- 社交预览图建议使用不包含私人资料的专门素材。GitHub 建议 1280×640 像素、文件小于 1 MB，参见 [GitHub 社交预览文档](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)。
-- 根据目标社区的现行规则人工选择发布渠道，并记录访问、Issue 和有效反馈；不要用虚构用户、虚构案例或刷量替代真实反馈。
+同一示例可以整理成一份公开的升级备忘录。选一条有明确出处的结论，保留原文链接、比较条件与待测项，让读者先看到产物，再决定是否安装。分享图使用项目标志和品牌主张，不使用含个人资料的工作区画面。
