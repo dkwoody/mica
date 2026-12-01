@@ -1,6 +1,6 @@
 # mica 开源传播素材
 
-[GitHub 横版封面](launch-assets/github-cover.jpg)用于仓库分享和 README。封面规格为 1280×640，可在仓库 Settings 的 Social preview 中上传。
+[GitHub 横版封面](launch-assets/github-cover.jpg)用于仓库链接分享。封面规格为 1280×640，可在仓库 Settings 的 Social preview 中上传。
 
 ## 重点功能宣传图
 
@@ -11,11 +11,11 @@
 | [创作工坊](launch-assets/studio.jpg) | 把公开资料、原文摘录和自己的测试记录放进一份升级备忘录，留下下次还能查到的判断依据。 |
 | [主动发现](launch-assets/discovery.jpg) | 从一个正在跟踪的技术方向开始，让配置好的论文、订阅与版本更新集中出现在发现页。 |
 
-[中文品牌海报](launch-assets/community-zh.jpg)适合社区首发。[英文方图](launch-assets/campaign-en.jpg)从重复研究的问题切入。图中纸张和矿物为原创宣传插画。实际界面布局见[设计样板](assets/03-today.png)，生成规格见[图像提示词](launch-assets/prompts.md)。
+[中文品牌海报](launch-assets/community-zh.jpg)适合社区首发。[英文方图](launch-assets/campaign-en.jpg)从重复研究的问题切入。图中纸张和矿物为原创宣传插画。首屏原型见[设计样板](assets/03-today.png)，生成规格见[图像提示词](launch-assets/prompts.md)。
 
 ## GitHub About
 
-> Your Personal AI Think Tank. Discover what matters, understand what changed, and turn evidence into better decisions and lasting work. Open source and self-hosted.
+> Your personal AI think tank. Discover technical updates, read alongside the source, save research you can reuse, and turn it into useful work. Open source and self-hosted.
 
 ## GitHub Topics
 
