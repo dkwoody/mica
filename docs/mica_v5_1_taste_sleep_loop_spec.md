@@ -330,3 +330,97 @@ ALTER TABLE taste_models ADD COLUMN acknowledged_at TEXT; -- 用户打开抽屉�
    - 编写并运行后端单元测试，覆盖：① `update_preferences` 修改深度底线/探索槽配额/翻转概念极性与 409 乐观锁校验；② `history` 与 `rollback` 完整保留历史版本并正确恢复快照；③ `exploration_quota=0` 时 `briefing.py` 不生成探索槽；④ Stage 1 无 LLM 降级时仍正常回退正则概念提取。
    - 运行前端 `npm run build` / `tsc --noEmit` 确保零类型错误。
 ```
+
+---
+
+## 附录 D：初始化画像 Onboarding 三步主流程与内置知识源目录（2026-12-03 现状盘点）
+
+> 对应实现：`frontend/src/workspace/Onboarding.tsx`、`backend/mica/knowledge/catalog.py`（内置目录）、`backend/mica/knowledge/profile.py`（画像/快照）、`backend/mica/api/sources.py`（`/catalog/domains` 路由）。本附录是**当前实现的事实清单**，后续增删行业或知识源以本附录为基线更新。
+
+### D.1 动线总览：五步向导，主流程三步
+
+完整步骤标签（`Onboarding.tsx` L112）：**模型配置 → 自述整理 → 关注主题 → 订阅来源 → 开始接收**。进度指示条只展示后三步（即用户视角的「选主题 → 看来源 → 确认接收」）：
+
+| 步骤 | 界面动作 | 调用 API | 说明 |
+| --- | --- | --- | --- |
+| 0 模型配置 | 选择/启用模型池 | 前端 `saveModelPoolAndReturn()` | 无模型也可继续（零 token 目录匹配不依赖模型） |
+| 1 自述整理 | 自由文本自述 | `POST /onboarding/interpret` | LLM 解析自述成画像草稿（职业、领域、深度）；零 token 内置规则提取为降级通道 |
+| 2 关注主题（选主题） | 勾选/调整领域 | `PUT /onboarding/draft` | 提交 `domains` + `discovery_directions`（仅保留已选领域的方向） |
+| 3 订阅来源（看来源） | 逐条勾选候选源 | `POST /onboarding/review` | 候选来自内置目录匹配（零 token）；可选 `POST /onboarding/suggest-sources` 做 LLM 增强（origin=ai_recommended） |
+| 4 开始接收（确认接收） | 设定关键词/采集时间 | `POST /onboarding/activate` | 提交选中源、高优关键词、排除词、每日采集时间；激活后进入采集调度 |
+
+### D.2 候选来源的生成规则（零 Token 目录匹配）
+
+`catalog.py` 的匹配逻辑（`match_catalog_for_domains`）：
+
+- **精确匹配**：只接受领域 ID / 名称 / 别名的归一化全等（NFKC + casefold）；关键词不作为领域身份，不做模糊猜测。
+- **命中目录**：返回该领域预设关键词、排除词与全部内置源；每源默认勾选状态 `selected = (adapter != "tavily_search")`——**Tavily 定向搜索源默认不勾选**（`requires_search_key=true`，需用户自备 Tavily Key，reason 中明示）。
+- **未命中目录**：构造 Google 新闻主题 RSS 候选（默认不勾选），并附 `query_disclosure`——「授权采集后，检索词『X』将发送给 Google 新闻」。
+- **交错轮询**：多主题候选按轮询交错排序（出版方源排在 Tavily 之前），全局去重；候选池上限 `MAX_SOURCE_CANDIDATES = 30`，并受采集 stage `max_sources` 容量约束（超出的按 `omitted_*` 字段回报）。
+- `/catalog/domains` 只暴露分组概要（id、名称、分组、别名、关键词、`source_count`、`public_source_count`、前 2 个公开源标题）。
+
+### D.3 内置目录清单：16 领域 / 39 个内置源
+
+分两组：**通用关注领域 8 个**（`group=general`，纯出版方公开 RSS，无需任何 Key）与**专业领域 8 个**（多数含 1 个 Tavily 定向搜索源）。适配器类型 4 种：`rss`（出版方订阅）、`academic_arxiv`（arXiv API）、`git_releases`（GitHub Releases Atom）、`tavily_search`（Tavily 定向搜索，需 Key，默认不选）。
+
+#### 通用关注领域（8 领域 / 11 源）
+
+| 领域 | 别名 | 内置源（全部 24h RSS） |
+| --- | --- | --- |
+| 教育与学习 `education_learning` | 教育/学习/教学/教育研究 | MIT News 教育频道；EdSurge |
+| 组织、经营与工作 `organization_work` | 管理/经营管理/组织管理/工作/商业管理/人力资源 | MIT Sloan Management Review |
+| 产品与设计 `product_design` | 产品/设计/产品设计/用户体验/交互设计 | Nielsen Norman Group；designboom |
+| 文化与传播 `culture_communication` | 文化/传播/媒体/新闻传播/文化传播 | The Conversation（全球学者公共写作） |
+| 人文与社会 `humanities_society` | 人文/人文社科/社会科学/哲学/历史/社会学 | Aeon |
+| 公共事务 `public_affairs` | 公共政策/国际事务/公共事务/国际关系 | 联合国新闻（中文）；联合国新闻（英文） |
+| 环境与气候 `environment_climate` | 环境/气候/环境保护/可持续发展 | Carbon Brief |
+| 农业与食品 `agriculture_food` | 农业/食品/粮食/农业产业/粮食安全 | 联合国粮农组织 FAO 新闻 |
+
+#### 专业领域（8 领域 / 28 源）
+
+**1. 交换芯片与算力网络 `switch_network`**（5 源）
+- 别名：交换芯片技术/交换芯片/算力网络/网络互连/光互连/SerDes/CPO
+- 关注词：SerDes, 224G, 448G, CPO, LPO, Tomahawk, UALink, UEC, RoCE, NVLink；排除：游戏显卡/娱乐八卦/股价涨跌/促销活动
+- 源：① arXiv cs.AR/cs.NI「switch architecture」论文流（关键词 switch/CPO/interconnect/RDMA/congestion）② OCP 官方邮件列表 RSS ③ The Next Platform ④ Cisco Data Center 博客 ⑤ Tavily「224G 448G SerDes CPO LPO switch ASIC Tomahawk UALink」定向搜索（默认不选）
+
+**2. AI工程与大模型系统 `ai_engineering`**（4 源）
+- 别名：AI工程学/AI工程/人工智能/大模型/LLM/Agent/机器学习系统
+- 关注词：vLLM, Agent, RAG, Inference, Quantization, KV Cache, Benchmark, MCP, Reasoning, Evaluation；排除：AI绘图美女/Prompt卖课/股票行情/网红带货
+- 源：① Hugging Face 工程博客 ② arXiv cs.CL/cs.AI ③ vLLM GitHub Releases（FP8/Speculative/Attention/CUDA/ROCm）④ Tavily「LLM inference vLLM agent architecture benchmark」定向搜索（默认不选）
+
+**3. 芯片半导体与先进封装 `semiconductor`**（3 源）
+- 别名：半导体/芯片设计/先进封装/IC设计/HBM/CoWoS/Chiplet
+- 关注词：HBM4, CoWoS, Chiplet, UCIe, TSMC, GAA, 2nm, Foundry, Interposer；排除：股市点评/概念股推荐/散户/营销广告
+- 源：① EE Times ② ServeTheHome（ASIC/GPU/PCIe/CXL/HBM/NIC）③ Tavily「HBM4 CoWoS UCIe chiplet TSMC GAA packaging」定向搜索（默认不选）
+
+**4. 临床医学与生命科学 `clinical_medicine`**（4 源）
+- 别名：医学/临床医学/肿瘤学/生物医药/循证医学/药学/生命科学
+- 关注词：Phase III, RCT, OS, PFS, FDA, Guideline, NCCN, Biomarker, Immunotherapy, 循证；排除：养生偏方/保健品招商/神医/医疗广告
+- 源：① NEJM 目录订阅（trial/therapy/placebo/survival/diagnosis）② Nature Medicine ③ The Lancet ④ Tavily「clinical trial phase III guideline FDA approval PubMed」定向搜索（默认不选）
+
+**5. 金融研究与宏观投资 `finance_macro`**（3 源）
+- 别名：金融/宏观经济/投资研究/二级市场/量化/资产配置
+- 关注词：FOMC, Yield Curve, CPI, Liquidity, Credit Spread, Valuation, Capex, ROE；排除：涨停板预测/带单老师/币圈喊单/开户返佣
+- 源：① 美联储官方新闻订阅（FOMC/monetary/rate）② BIS 国际清算银行研究公告（48h）③ Tavily「macroeconomic monetary policy credit spread capex earnings」定向搜索（默认不选）
+
+**6. 法律合规与技术政策 `legal_policy`**（3 源）
+- 别名：法律/合规/监管政策/AI治理/数据隐私/知识产权
+- 关注词：GDPR, EU AI Act, Compliance, Antitrust, Privacy, NIST, Copyright, Audit；排除：法律咨询广告/婚姻纠纷引流/八卦花边
+- 源：① NIST Cybersecurity Insights 博客（48h）② EFF 更新订阅（48h）③ Tavily「AI regulation GDPR compliance antitrust privacy legislation」定向搜索（默认不选）
+
+**7. 基础软件与云原生系统 `systems_cloud`**（3 源）
+- 别名：基础软件/云原生/分布式系统/数据库/操作系统/内核/后端架构
+- 关注词：Kubernetes, Rust, eBPF, Raft, LSM, NVMe, io_uring, OLAP, Latency；排除：培训班招生/面试八股文/软文推广
+- 源：① Kubernetes 官方博客 ② Rust 语言 GitHub Releases（48h）③ Tavily「distributed database storage eBPF Linux kernel io_uring」定向搜索（默认不选）
+
+**8. 新能源与具身智能制造 `energy_robotics`**（3 源）
+- 别名：新能源/机器人/具身智能/自动驾驶/储能/电池/智能制造
+- 关注词：VLA, Sim2Real, Solid-state Battery, BMS, End-to-end, Actuator, LFP, LiDAR；排除：买车优惠/试驾软文/股价涨停/车展八卦
+- 源：① arXiv cs.RO 机器人论文流 ② IEEE Spectrum 机器人与工业 ③ Tavily「具身智能/固态电池/自动驾驶」定向搜索（默认不选）
+
+### D.4 增补一个行业/知识源的操作要点
+
+1. 编辑 `backend/mica/knowledge/catalog.py`：通用领域加进 `GENERAL_CATALOG`（字段：id/name/aliases/group/group_label/description/keywords/exclude_keywords/sources）；专业领域加进 `DOMAIN_CATALOG`（启动时自动 `GENERAL_CATALOG + DOMAIN_CATALOG` 合并）。
+2. 源字段必填：`title / url / adapter / interval_hours / reason`；`tavily_search` 源默认不勾选并在 reason 中声明需要 Key。
+3. 领域匹配是全等匹配：新领域记得在 `aliases` 里补齐用户可能输入的口语说法。
+4. 若该领域候选源总数较多，注意 30 条候选池上限与采集 `max_sources` 容量——超出部分会被截断并回报计数。
