@@ -333,9 +333,9 @@ ALTER TABLE taste_models ADD COLUMN acknowledged_at TEXT; -- 用户打开抽屉�
 
 ---
 
-## 附录 D：初始化画像 Onboarding 三步主流程与内置知识源目录（2026-12-03 现状盘点）
+## 附录 D：初始化画像 Onboarding 三步主流程（2026-12-03 现状盘点）
 
-> 对应实现：`frontend/src/workspace/Onboarding.tsx`、`backend/mica/knowledge/catalog.py`（内置目录）、`backend/mica/knowledge/profile.py`（画像/快照）、`backend/mica/api/sources.py`（`/catalog/domains` 路由）。本附录是**当前实现的事实清单**，后续增删行业或知识源以本附录为基线更新。
+> 对应实现：`frontend/src/workspace/Onboarding.tsx`、`backend/mica/knowledge/catalog.py`（内置目录）、`backend/mica/knowledge/profile.py`（画像/快照）、`backend/mica/api/sources.py`（`/catalog/domains` 路由）。本附录保留 D.1（三步动线）与 D.2（零 Token 匹配规则）两节事实清单；原 D.3（内置目录清单）/ D.4（学术源缺口审计）/ D.5（加源指南）已整体迁至 `docs/mica_catalog_config_design.md`（其附录 A/B/C），后续增删行业或知识源以该设计文档为基线更新。
 
 ### D.1 动线总览：五步向导，主流程三步
 
@@ -359,105 +359,14 @@ ALTER TABLE taste_models ADD COLUMN acknowledged_at TEXT; -- 用户打开抽屉�
 - **交错轮询**：多主题候选按轮询交错排序（出版方源排在 Tavily 之前），全局去重；候选池上限 `MAX_SOURCE_CANDIDATES = 30`，并受采集 stage `max_sources` 容量约束（超出的按 `omitted_*` 字段回报）。
 - `/catalog/domains` 只暴露分组概要（id、名称、分组、别名、关键词、`source_count`、`public_source_count`、前 2 个公开源标题）。
 
-### D.3 内置目录清单：16 领域 / 39 个内置源
+### D.3 内置目录清单 / D.4 学术源缺口审计 / D.5 加源指南（已迁出）
 
-分两组：**通用关注领域 8 个**（`group=general`，纯出版方公开 RSS，无需任何 Key）与**专业领域 8 个**（多数含 1 个 Tavily 定向搜索源）。适配器类型 4 种：`rss`（出版方订阅）、`academic_arxiv`（arXiv API）、`git_releases`（GitHub Releases Atom）、`tavily_search`（Tavily 定向搜索，需 Key，默认不选）。
+三节完整内容已整体迁至 **`docs/mica_catalog_config_design.md`**（目录配置化设计文档）：
 
-#### 通用关注领域（8 领域 / 11 源）
-
-| 领域 | 别名 | 内置源（全部 24h RSS） |
+| 原节 | 迁至 | 内容 |
 | --- | --- | --- |
-| 教育与学习 `education_learning` | 教育/学习/教学/教育研究 | MIT News 教育频道；EdSurge |
-| 组织、经营与工作 `organization_work` | 管理/经营管理/组织管理/工作/商业管理/人力资源 | MIT Sloan Management Review |
-| 产品与设计 `product_design` | 产品/设计/产品设计/用户体验/交互设计 | Nielsen Norman Group；designboom |
-| 文化与传播 `culture_communication` | 文化/传播/媒体/新闻传播/文化传播 | The Conversation（全球学者公共写作） |
-| 人文与社会 `humanities_society` | 人文/人文社科/社会科学/哲学/历史/社会学 | Aeon |
-| 公共事务 `public_affairs` | 公共政策/国际事务/公共事务/国际关系 | 联合国新闻（中文）；联合国新闻（英文） |
-| 环境与气候 `environment_climate` | 环境/气候/环境保护/可持续发展 | Carbon Brief |
-| 农业与食品 `agriculture_food` | 农业/食品/粮食/农业产业/粮食安全 | 联合国粮农组织 FAO 新闻 |
+| D.3 内置目录清单（16 领域 / 39 源） | 附录 A | 现状基线清单，后续增删行业或知识源以它为基线 |
+| D.4 学术源缺口审计 | 附录 B | 分层计数口径、各领域缺失研究站点矩阵、适配器优先级、验收口径 |
+| D.5 加源指南 | 附录 C | 配置化后的增补流程（内置层 `catalog.d/*.toml` / 用户层 `.data/catalog.d/`） |
 
-#### 专业领域（8 领域 / 28 源）
-
-**1. 交换芯片与算力网络 `switch_network`**（5 源）
-- 别名：交换芯片技术/交换芯片/算力网络/网络互连/光互连/SerDes/CPO
-- 关注词：SerDes, 224G, 448G, CPO, LPO, Tomahawk, UALink, UEC, RoCE, NVLink；排除：游戏显卡/娱乐八卦/股价涨跌/促销活动
-- 源：① arXiv cs.AR/cs.NI「switch architecture」论文流（关键词 switch/CPO/interconnect/RDMA/congestion）② OCP 官方邮件列表 RSS ③ The Next Platform ④ Cisco Data Center 博客 ⑤ Tavily「224G 448G SerDes CPO LPO switch ASIC Tomahawk UALink」定向搜索（默认不选）
-
-**2. AI工程与大模型系统 `ai_engineering`**（4 源）
-- 别名：AI工程学/AI工程/人工智能/大模型/LLM/Agent/机器学习系统
-- 关注词：vLLM, Agent, RAG, Inference, Quantization, KV Cache, Benchmark, MCP, Reasoning, Evaluation；排除：AI绘图美女/Prompt卖课/股票行情/网红带货
-- 源：① Hugging Face 工程博客 ② arXiv cs.CL/cs.AI ③ vLLM GitHub Releases（FP8/Speculative/Attention/CUDA/ROCm）④ Tavily「LLM inference vLLM agent architecture benchmark」定向搜索（默认不选）
-
-**3. 芯片半导体与先进封装 `semiconductor`**（3 源）
-- 别名：半导体/芯片设计/先进封装/IC设计/HBM/CoWoS/Chiplet
-- 关注词：HBM4, CoWoS, Chiplet, UCIe, TSMC, GAA, 2nm, Foundry, Interposer；排除：股市点评/概念股推荐/散户/营销广告
-- 源：① EE Times ② ServeTheHome（ASIC/GPU/PCIe/CXL/HBM/NIC）③ Tavily「HBM4 CoWoS UCIe chiplet TSMC GAA packaging」定向搜索（默认不选）
-
-**4. 临床医学与生命科学 `clinical_medicine`**（4 源）
-- 别名：医学/临床医学/肿瘤学/生物医药/循证医学/药学/生命科学
-- 关注词：Phase III, RCT, OS, PFS, FDA, Guideline, NCCN, Biomarker, Immunotherapy, 循证；排除：养生偏方/保健品招商/神医/医疗广告
-- 源：① NEJM 目录订阅（trial/therapy/placebo/survival/diagnosis）② Nature Medicine ③ The Lancet ④ Tavily「clinical trial phase III guideline FDA approval PubMed」定向搜索（默认不选）
-
-**5. 金融研究与宏观投资 `finance_macro`**（3 源）
-- 别名：金融/宏观经济/投资研究/二级市场/量化/资产配置
-- 关注词：FOMC, Yield Curve, CPI, Liquidity, Credit Spread, Valuation, Capex, ROE；排除：涨停板预测/带单老师/币圈喊单/开户返佣
-- 源：① 美联储官方新闻订阅（FOMC/monetary/rate）② BIS 国际清算银行研究公告（48h）③ Tavily「macroeconomic monetary policy credit spread capex earnings」定向搜索（默认不选）
-
-**6. 法律合规与技术政策 `legal_policy`**（3 源）
-- 别名：法律/合规/监管政策/AI治理/数据隐私/知识产权
-- 关注词：GDPR, EU AI Act, Compliance, Antitrust, Privacy, NIST, Copyright, Audit；排除：法律咨询广告/婚姻纠纷引流/八卦花边
-- 源：① NIST Cybersecurity Insights 博客（48h）② EFF 更新订阅（48h）③ Tavily「AI regulation GDPR compliance antitrust privacy legislation」定向搜索（默认不选）
-
-**7. 基础软件与云原生系统 `systems_cloud`**（3 源）
-- 别名：基础软件/云原生/分布式系统/数据库/操作系统/内核/后端架构
-- 关注词：Kubernetes, Rust, eBPF, Raft, LSM, NVMe, io_uring, OLAP, Latency；排除：培训班招生/面试八股文/软文推广
-- 源：① Kubernetes 官方博客 ② Rust 语言 GitHub Releases（48h）③ Tavily「distributed database storage eBPF Linux kernel io_uring」定向搜索（默认不选）
-
-**8. 新能源与具身智能制造 `energy_robotics`**（3 源）
-- 别名：新能源/机器人/具身智能/自动驾驶/储能/电池/智能制造
-- 关注词：VLA, Sim2Real, Solid-state Battery, BMS, End-to-end, Actuator, LFP, LiDAR；排除：买车优惠/试驾软文/股价涨停/车展八卦
-- 源：① arXiv cs.RO 机器人论文流 ② IEEE Spectrum 机器人与工业 ③ Tavily「具身智能/固态电池/自动驾驶」定向搜索（默认不选）
-
-### D.4 学术/专业研究源缺口清单与计数口径（2026-12-03 复盘）
-
-**计数口径修正**：39 个内置源应分层计数，不宜混称「覆盖广」：
-
-| 层 | 现状 | 计数 |
-| --- | --- | --- |
-| 学术论文/期刊目录（可直接给研究者的） | arXiv×3（cs.AR/NI、cs.CL/AI、cs.RO）+ NEJM/Nature Medicine/Lancet 期刊目录 | **4 站点 6 条** |
-| 行业媒体与官方机构 RSS | Next Platform、Cisco、HuggingFace、EE Times、STH、Fed、BIS、NIST、EFF、K8s、IEEE Spectrum、联合国系列等 | 23 条 |
-| Tavily 定向搜索（需 Key，默认不选） | 每个专业领域 1 条 | 8 条 |
-| GitHub Releases | vLLM、Rust | 2 条 |
-
-**结构性缺口**（比单个站点缺失更重要）：
-1. **课题/作者/会议级追踪入口缺失**：当前目录只到「领域」粒度；研究者真正的需求是「跟踪某课题/某作者/某会议」。PubMed 保存检索 RSS 已实测可用（`https://pubmed.ncbi.nlm.nih.gov/rss/search/<课题词>/limit/20/`，HTTP 200），**现有 `rss` 适配器即可直接吃**，应做成初始化与运行时的标准入口。
-2. PubMed 目前只在「定向深挖」按需使用，未列入持续订阅。
-
-**各专业领域缺失的研究站点清单**（✅=已实测可达；⚠️=模式正确但需适配器/Key/人工复核）：
-
-| 领域 | 缺失的研究站点 | 内容形态 | 接入路径 |
-| --- | --- | --- | --- |
-| 计算机通用 | **PubMed 保存检索 RSS**（课题级）、**ACM DL TOC RSS**（✅ `dl.acm.org/action/showFeed?jc=<title>`）、DBLP API（✅ 202）、OpenAlex API（✅ 免费无 Key）、Semantic Scholar API（⚠️ 匿名 429，需 Key）、IEEE Xplore TOC RSS（⚠️ 反爬 418，需浏览器 UA/官方 API） | 期刊/会议目录、课题检索 | rss / 新增 openalex、dblp、s2 适配器 |
-| 交换芯片与算力网络 | IEEE 通信/架构汇刊 TOC（同 IEEE 限制）、ACM SIGCOMM/PACMNET、USENIX NSDI/ATC 论文集（无 RSS，需 listing 适配器）、arXiv cs.DC/cs.PF 补充分类（✅） | 会议论文集、期刊目录 | rss / 新增 proceedings 适配器 |
-| AI 工程 | **OpenAlex/HF Daily Papers**、ML 会议（NeurIPS/ICML/MLSys）论文集、Microsoft/Google Research 博客 RSS、Papers with Code 已并 HF（废弃） | 论文集、研究博客 | rss / proceedings 适配器 |
-| 芯片半导体 | Nature Electronics / Nature 系刊 RSS（⚠️ `nature.com/<j>.rss` 模式正确，单刊 404 待人工核对）、IEEE VLSI/IEDM、SemiAnalysis（Substack RSS）、ISSCC | 期刊目录、行业研究 | rss |
-| 临床医学 | **medRxiv RSS（✅）**、**bioRxiv latest XML（✅）**、JAMA RSS（✅）、BMJ、Cell、ClinicalTrials.gov API v2（新药试验登记）、FDA 新药批准 RSS、NICE 指南更新、Cochrane | 预印本、期刊目录、试验登记 | rss / 新增 clinictrials 适配器 |
-| 金融宏观 | SSRN eJournal RSS（⚠️ 待核对）、NBER 工作论文（⚠️ feed 404 待查正确路径）、IMF/世界银行研究 RSS、Fed 地区银行研究（Dallas/Minneapolis）、VoxEU/CEPR、FRED 数据发布 | 工作论文、机构研究 | rss |
-| 法律政策 | **Federal Register RSS（✅）**、**EUR-Lex 立法 RSS（✅ 202）**、SSRN 法学 eJournal、IAPP 隐私新闻、各国 AI 法案追踪（OECD AI Policy Observatory） | 法规原文、政策动态 | rss |
-| 基础软件云原生 | ACM SIGOPS/SIGMOD、VLDB（开放论文集）、USENIX OSDI/ATC、AWS/Google/Azure/Meta 工程博客 RSS | 会议论文集、工业研究博客 | rss / proceedings 适配器 |
-| 新能源与具身智能 | Science Robotics etoc（⚠️ 404 待核对）、IEEE T-RO TOC（同 IEEE）、Nature Energy（⚠️ 同 Nature 系）、Joule（Cell 系 RSS）、PV Magazine、arXiv cs.SY | 期刊目录 | rss |
-
-**新增适配器建议（优先级）**：
-1. `pubmed_rss`（或直接用现有 `rss`）：课题级订阅的标准入口，UI 上在「订阅来源」给「按课题跟踪文献」模板。
-2. `openalex`（免费 REST）：按课题/作者/机构聚合追踪，弥补「作者级」缺口。
-3. `proceedings`（USENIX/NeurIPS 等开放论文集列表页解析）。
-4. IEEE/ACM 官方 API（需机构 Key，放最后）。
-
-**验收口径**：每接入一个学术源，D.3/D.4 同步更新「学术目录层」计数；目标先把「4 站点 6 条」提升到「每专业领域至少 1 条课题级可检索源 + 2 条期刊/会议目录」。
-
-### D.5 增补一个行业/知识源的操作要点
-
-1. 编辑 `backend/mica/knowledge/catalog.py`：通用领域加进 `GENERAL_CATALOG`（字段：id/name/aliases/group/group_label/description/keywords/exclude_keywords/sources）；专业领域加进 `DOMAIN_CATALOG`（启动时自动 `GENERAL_CATALOG + DOMAIN_CATALOG` 合并）。
-2. 源字段必填：`title / url / adapter / interval_hours / reason`；`tavily_search` 源默认不勾选并在 reason 中声明需要 Key。
-3. 领域匹配是全等匹配：新领域记得在 `aliases` 里补齐用户可能输入的口语说法。
-4. 若该领域候选源总数较多，注意 30 条候选池上限与采集 `max_sources` 容量——超出部分会被截断并回报计数。
+迁移动因：内置目录即将配置化（TOML 双层结构，见该文档 §4–§8），清单、缺口审计与加源流程和该设计强耦合，集中一处维护、避免双文档漂移；本附录仅保留与 Onboarding 行为相关的 D.1 / D.2。
