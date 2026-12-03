@@ -418,7 +418,44 @@ ALTER TABLE taste_models ADD COLUMN acknowledged_at TEXT; -- 用户打开抽屉�
 - 关注词：VLA, Sim2Real, Solid-state Battery, BMS, End-to-end, Actuator, LFP, LiDAR；排除：买车优惠/试驾软文/股价涨停/车展八卦
 - 源：① arXiv cs.RO 机器人论文流 ② IEEE Spectrum 机器人与工业 ③ Tavily「具身智能/固态电池/自动驾驶」定向搜索（默认不选）
 
-### D.4 增补一个行业/知识源的操作要点
+### D.4 学术/专业研究源缺口清单与计数口径（2026-12-03 复盘）
+
+**计数口径修正**：39 个内置源应分层计数，不宜混称「覆盖广」：
+
+| 层 | 现状 | 计数 |
+| --- | --- | --- |
+| 学术论文/期刊目录（可直接给研究者的） | arXiv×3（cs.AR/NI、cs.CL/AI、cs.RO）+ NEJM/Nature Medicine/Lancet 期刊目录 | **4 站点 6 条** |
+| 行业媒体与官方机构 RSS | Next Platform、Cisco、HuggingFace、EE Times、STH、Fed、BIS、NIST、EFF、K8s、IEEE Spectrum、联合国系列等 | 23 条 |
+| Tavily 定向搜索（需 Key，默认不选） | 每个专业领域 1 条 | 8 条 |
+| GitHub Releases | vLLM、Rust | 2 条 |
+
+**结构性缺口**（比单个站点缺失更重要）：
+1. **课题/作者/会议级追踪入口缺失**：当前目录只到「领域」粒度；研究者真正的需求是「跟踪某课题/某作者/某会议」。PubMed 保存检索 RSS 已实测可用（`https://pubmed.ncbi.nlm.nih.gov/rss/search/<课题词>/limit/20/`，HTTP 200），**现有 `rss` 适配器即可直接吃**，应做成初始化与运行时的标准入口。
+2. PubMed 目前只在「定向深挖」按需使用，未列入持续订阅。
+
+**各专业领域缺失的研究站点清单**（✅=已实测可达；⚠️=模式正确但需适配器/Key/人工复核）：
+
+| 领域 | 缺失的研究站点 | 内容形态 | 接入路径 |
+| --- | --- | --- | --- |
+| 计算机通用 | **PubMed 保存检索 RSS**（课题级）、**ACM DL TOC RSS**（✅ `dl.acm.org/action/showFeed?jc=<title>`）、DBLP API（✅ 202）、OpenAlex API（✅ 免费无 Key）、Semantic Scholar API（⚠️ 匿名 429，需 Key）、IEEE Xplore TOC RSS（⚠️ 反爬 418，需浏览器 UA/官方 API） | 期刊/会议目录、课题检索 | rss / 新增 openalex、dblp、s2 适配器 |
+| 交换芯片与算力网络 | IEEE 通信/架构汇刊 TOC（同 IEEE 限制）、ACM SIGCOMM/PACMNET、USENIX NSDI/ATC 论文集（无 RSS，需 listing 适配器）、arXiv cs.DC/cs.PF 补充分类（✅） | 会议论文集、期刊目录 | rss / 新增 proceedings 适配器 |
+| AI 工程 | **OpenAlex/HF Daily Papers**、ML 会议（NeurIPS/ICML/MLSys）论文集、Microsoft/Google Research 博客 RSS、Papers with Code 已并 HF（废弃） | 论文集、研究博客 | rss / proceedings 适配器 |
+| 芯片半导体 | Nature Electronics / Nature 系刊 RSS（⚠️ `nature.com/<j>.rss` 模式正确，单刊 404 待人工核对）、IEEE VLSI/IEDM、SemiAnalysis（Substack RSS）、ISSCC | 期刊目录、行业研究 | rss |
+| 临床医学 | **medRxiv RSS（✅）**、**bioRxiv latest XML（✅）**、JAMA RSS（✅）、BMJ、Cell、ClinicalTrials.gov API v2（新药试验登记）、FDA 新药批准 RSS、NICE 指南更新、Cochrane | 预印本、期刊目录、试验登记 | rss / 新增 clinictrials 适配器 |
+| 金融宏观 | SSRN eJournal RSS（⚠️ 待核对）、NBER 工作论文（⚠️ feed 404 待查正确路径）、IMF/世界银行研究 RSS、Fed 地区银行研究（Dallas/Minneapolis）、VoxEU/CEPR、FRED 数据发布 | 工作论文、机构研究 | rss |
+| 法律政策 | **Federal Register RSS（✅）**、**EUR-Lex 立法 RSS（✅ 202）**、SSRN 法学 eJournal、IAPP 隐私新闻、各国 AI 法案追踪（OECD AI Policy Observatory） | 法规原文、政策动态 | rss |
+| 基础软件云原生 | ACM SIGOPS/SIGMOD、VLDB（开放论文集）、USENIX OSDI/ATC、AWS/Google/Azure/Meta 工程博客 RSS | 会议论文集、工业研究博客 | rss / proceedings 适配器 |
+| 新能源与具身智能 | Science Robotics etoc（⚠️ 404 待核对）、IEEE T-RO TOC（同 IEEE）、Nature Energy（⚠️ 同 Nature 系）、Joule（Cell 系 RSS）、PV Magazine、arXiv cs.SY | 期刊目录 | rss |
+
+**新增适配器建议（优先级）**：
+1. `pubmed_rss`（或直接用现有 `rss`）：课题级订阅的标准入口，UI 上在「订阅来源」给「按课题跟踪文献」模板。
+2. `openalex`（免费 REST）：按课题/作者/机构聚合追踪，弥补「作者级」缺口。
+3. `proceedings`（USENIX/NeurIPS 等开放论文集列表页解析）。
+4. IEEE/ACM 官方 API（需机构 Key，放最后）。
+
+**验收口径**：每接入一个学术源，D.3/D.4 同步更新「学术目录层」计数；目标先把「4 站点 6 条」提升到「每专业领域至少 1 条课题级可检索源 + 2 条期刊/会议目录」。
+
+### D.5 增补一个行业/知识源的操作要点
 
 1. 编辑 `backend/mica/knowledge/catalog.py`：通用领域加进 `GENERAL_CATALOG`（字段：id/name/aliases/group/group_label/description/keywords/exclude_keywords/sources）；专业领域加进 `DOMAIN_CATALOG`（启动时自动 `GENERAL_CATALOG + DOMAIN_CATALOG` 合并）。
 2. 源字段必填：`title / url / adapter / interval_hours / reason`；`tavily_search` 源默认不勾选并在 reason 中声明需要 Key。
